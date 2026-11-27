@@ -1,0 +1,30 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+*,
+*::after,
+*::before{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    font-family: "Exo", sans-serif;
+}
+
+img{
+    display: block;
+}
+
+:root{
+    --main-color:#16a34a;
+}
+
+.text-main{
+    color: var(--main-color);
+}
+
+.bg-main{
+    background-color: var(--main-color);
+}

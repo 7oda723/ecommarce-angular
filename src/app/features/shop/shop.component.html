@@ -1,0 +1,29 @@
+<section class="bg-gradient-to-r from-green-500 to-green-400">
+    <div class="flex items-center gap-3 py-15 px-4 md:px-15 lg:px-19">
+        <div class="bg-white/10 border border-white/15 shadow-md size-14 flex items-center justify-center rounded-2xl">
+            <i class="fa-solid fa-box-open text-2xl" style="color: rgb(255, 255, 255);"></i>
+        </div>
+        <div class="text-white">
+            <h1 class="text-2xl font-bold">All Products</h1>
+            <p class="opacity-90">Explore our complete product collection</p>
+        </div>
+    </div>
+</section>
+
+
+<section>
+    @if(loading()) {
+    <div class="flex justify-center text-center mt-19 items-center">
+        <i class="fa-solid fa-spinner fa-spin text-5xl text-green-600"></i>
+    </div>
+    }
+    @else{
+    <p class="pl-15 md:pl-27 lg:pl-36 opacity-60 pt-14">Showing {{products().length}} Products</p>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 mt-5 mb-19 mx-auto w-[85%] container">
+
+        @for (products of products(); track products._id) {
+        <app-products [product]="products"></app-products>
+        }
+    </div>
+    }
+</section>

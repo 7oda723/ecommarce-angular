@@ -1,0 +1,72 @@
+
+<main class="register-page">
+    <section class="register-card w-full sm:w-[80%] md:w-[70%] lg:w-[60%] xl:w-[50%]" aria-labelledby="login-title">
+
+        <h1 id="login-title">Welcome Back</h1>
+        <p class="subtitle">Login to continue your journey with us</p>
+
+        <!-- <div class="divider"><span>Login</span></div> -->
+
+        <form [formGroup]="login" (ngSubmit)="submit()">
+
+            <label for="email">Email<span>*</span></label>
+            <input
+                formControlName="email"
+                id="email"
+                type="email"
+                placeholder="ali@example.com"
+                class="border rounded-lg"
+                [class.border-red-600]="login.get('email')?.invalid && login.get('email')?.touched"
+                [class.border-green-600]="login.get('email')?.valid && login.get('email')?.touched"
+            >
+
+            @if(login.get('email')?.hasError('required') && login.get('email')?.touched) {
+                <p class="text-red-600">Email is required</p>
+            }
+            @else if(login.get('email')?.hasError('email') && login.get('email')?.touched) {
+                <p class="text-red-600">Please enter a valid email</p>
+            }
+
+            <label for="password">Password<span>*</span></label>
+            <input
+                formControlName="password"
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                class="border rounded-lg"
+                [class.border-red-600]="login.get('password')?.invalid && login.get('password')?.touched"
+                [class.border-green-600]="login.get('password')?.valid && login.get('password')?.touched"
+            >
+
+            @if(login.get('password')?.hasError('required') && login.get('password')?.touched) {
+                <p class="text-red-600">Password is required</p>
+            }
+            @else if(login.get('password')?.hasError('minlength') && login.get('password')?.touched) {
+                <p class="text-red-600">Password must be at least 6 characters</p>
+            }
+
+            <div class="flex justify-end mb-3.5">
+                <a routerLink="/forget-password" class="text-main">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="create-button" [disabled]="laoding()">
+                Login
+                @if(laoding()) {
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                }
+            </button>
+
+            @if(msError()) {
+                <p class="text-red-600">{{msError()}}</p>
+            }
+
+        </form>
+
+        <p class="signin">
+            Don't have an account?
+            <a routerLink="/register">Create Account</a>
+        </p>
+
+    </section>
+</main>
+```

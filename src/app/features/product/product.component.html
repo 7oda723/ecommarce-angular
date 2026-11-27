@@ -1,0 +1,18 @@
+<section class="lg:flex items-center gap-7 mx-auto justify-center w-[90%] sm:w-[70%] lg:w-[80%] mt-10">
+    <figure class="bg-white rounded-2xl p-4 shadow-[0px_0px_19px_1px_#0000000f] mb-6 lg:mb-0 mx-auto container">
+        <img [src]="details().imageCover" alt="" class="w-90 lg:w-70 mx-auto">
+    </figure>
+    <div class="bg-white rounded-2xl p-6 shadow-[0px_0px_19px_1px_#0000000f] mx-auto container">
+        <h1 class="text-3xl font-bold">{{details().slug}}</h1>
+        <div class="mt-4">
+            <span class="mr-3">{{details().ratingsAverage}} rate</span>
+            <span>{{details().ratingsQuantity}} (reviews)</span>
+            <p class="opacity-70 text-[1.1rem] mt-4">{{details().description}}</p>
+        </div>
+        <p class="mt-5">Price:</p>
+
+        <p class="text-2xl font-medium">{{details().price}} EGP</p>
+
+        <button class="bg-main text-white w-full text-center py-1.5 rounded-3xl text-2xl font-medium mt-4 mb-2">Add Cart</button>
+    </div>
+</section>

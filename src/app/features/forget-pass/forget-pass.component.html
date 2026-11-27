@@ -1,0 +1,88 @@
+<main class="register-page">
+    <section class="register-card w-full sm:w-[80%] md:w-[70%] lg:w-[60%] xl:w-[50%]" aria-labelledby="login-title">
+        <h1 id="login-title" class="pb-7 pt-3 text-[1.3rem] opacity-95">Forget Password</h1>
+        <div class="flex justify-around flex-wrap gap-3.5 items-center mb-5 mt-3">
+            <p class="text-[1.1rem] opacity-90" [class.text-green-500]="currentStep() === 1">Verfiy Email</p>
+            <p class="text-[1.1rem] opacity-90" [class.text-green-500]="currentStep() === 2">Verfiy Code</p>
+            <p class="text-[1.1rem] opacity-90" [class.text-green-500]="currentStep() === 3">Reset</p>
+        </div>
+        
+
+        @if (currentStep() === 1) {
+        <form [formGroup]="emailForm" (ngSubmit)="submitEmail()">
+            <label for="email">Email<span>*</span></label>
+            <input
+                form
+            ControlName="email"
+                id="email"
+                type="email"
+                placeholder="ali@example.com"
+                class="border rounded-lg"
+            >
+            <!-- @if(login.get('email')?.hasError('required') && login.get('email')?.touched) { -->
+                <!-- <p class="text-red-600">Email is required</p> -->
+            <!-- } -->
+            <button type="submit" class="create-button" [disabled]="laoding()">
+                Login
+                @if(laoding()) {
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                }
+            </button>
+            <!-- @if(msError()) {
+                <p class="text-red-600">{{msError()}}</p>
+            } -->
+        </form>
+        }
+
+        @if (currentStep() === 2) {
+        <form [formGroup]="codeForm" (ngSubmit)="submitCode()">
+            <label for="code">code<span>*</span></label>
+            <input
+                formControlName="resetCode"
+                id="code"
+                type="tel"
+                placeholder=""
+                class="border rounded-lg"
+            >
+            <!-- @if(login.get('email')?.hasError('required') && login.get('email')?.touched) {
+                <p class="text-red-600">Email is required</p>
+            } -->
+            <button type="submit" class="create-button" >
+                Login
+                @if(laoding()) {
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                }
+            </button>
+            <!-- @if(msError()) {
+                <p class="text-red-600">{{msError()}}</p>
+            } -->
+        </form>
+        }
+
+        @if (currentStep() === 3) {
+        <form [formGroup]="resetForm" (ngSubmit)="submitResetFrom()">
+            <label for="resetFrom">ResetFrom<span>*</span></label>
+            <input
+                formControlName="newPassword"
+                id="resetFrom"
+                type="password"
+                placeholder="ali@example.com"
+                class="border rounded-lg"
+            >
+            <!-- @if(login.get('email')?.hasError('required') && login.get('email')?.touched) { -->
+                <!-- <p class="text-red-600">Email is required</p> -->
+            <!-- } -->
+            <button type="submit" class="create-button" >
+                Login
+                @if(laoding()) {
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                }
+            </button>
+            <!-- @if(msError()) {
+                <p class="text-red-600">{{msError()}}</p>
+            } -->
+        </form>
+        }
+    </section>
+</main>
+

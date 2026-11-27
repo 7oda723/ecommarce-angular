@@ -1,0 +1,20 @@
+.image{
+    background-image: linear-gradient( 90deg, rgb(0 215 114 / 95%), rgb(0 218 75 / 44%)), url(/img/home-slider-1.d79601a8.png);
+    
+}
+swiper-container::part(button-prev),
+swiper-container::part(button-next) {
+  color: #16a34a;
+  background: white;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.6rem;
+  padding-block: 0.6rem;
+  border-radius: 50%;
+  /* font-weight: 900; */
+  
+}
+
+swiper-container::part(bullet-active){
+    background-color: white;
+}

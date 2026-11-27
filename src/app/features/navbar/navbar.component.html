@@ -1,0 +1,90 @@
+<!-- <header class="bg-white"> -->
+    <div class="hidden lg:flex items-center gap-12 xl:gap-0 justify-center xl:justify-around mx-auto border-b border-b-black/5 py-2">
+        <div class="flex items-center gap-4">
+            <div class="flex items-center">
+                <i class="fa-solid fa-truck-moving text-main mr-2"></i>
+                <p class="text-black/60">Free Shipping on Orders 500 EGP</p>
+            </div>
+            <div class="flex items-center">
+                <i class="fa-solid fa-gift text-main mr-2"></i>
+                <p class="text-black/60">New Arrivals Daily</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center cursor-pointer">
+                <i class="fa-solid fa-phone text-[#6a7282]"></i>
+                <p class="text-black/60">+1 (800) 123-4567</p>
+            </div>
+            <div class="flex items-center relative cursor-pointer">
+                <i class="fa-regular fa-envelope text-[#6a7282]"></i>
+                <p class="text-black/60">support@freshcart.com</p>
+
+                <div class="hidden lg:block absolute w-[1px] h-6 bg-black/10 top-1/2 -right-5 -translate-y-1/2"></div>
+            </div>
+            <div   class="flex items-center">
+                <a routerLink="/login" class=" cursor-pointer">
+                    <i class="fa-solid fa-user" style="color: rgb(255, 255, 255);"></i>
+                    <span class="text-black/60">Sign in</span>
+                </a>
+                <a routerLink="/register" class=" cursor-pointer">
+                    <i class="fa-solid fa-user-plus" style="color: rgb(255, 255, 255);"></i>
+                    <span class="text-black/60">Sign up</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="sticky z-10 top-0">
+    <div class="flex items-center justify-around lg:justify-center gap-12  py-4 bg-white shadow-sm ">
+        
+            <!-- <figure> -->
+                <img src="./img/freshcart-logo.49f1b44d.svg" alt="" class="w-32 lg:w-40 cursor-pointer">
+            <!-- </figure> -->
+        
+        <input type="text" class="border hidden lg:block w-84 h-9 rounded-3xl bg-[#f9fafb] border-[#e5e7eb]">
+        <nav class="items-center gap-8 text-black/70  hidden xl:flex">
+            <a routerLink="/home" class="font-medium cursor-pointer">Home</a>
+            <a routerLink="/shop"  class="font-medium cursor-pointer">Shop</a>
+            <a class="font-medium cursor-pointer">Categories</a>
+            <a class="font-medium cursor-pointer">Brands</a>
+        </nav>
+        <div>
+            <a class="relative  cursor-pointer">
+                <div class="hidden lg:flex items-center gap-2.5 ">
+                    <span class="bg-[#d5ffe3] flex justify-center items-center rounded-full size-10">
+                        <i class="fa-solid fa-headset text-main"></i>
+                    </span>
+                    <div>
+                        <span class="text-[0.8rem] opacity-50">Suppor</span>
+                        <p class="text-[0.9rem] font-medium">24/7 Help</p>
+                    </div>
+                </div>
+                <div class="hidden lg:block absolute w-[1px] h-10 bg-black/10 top-1/2 -right-5 -translate-y-1/2"></div>
+            </a>
+        </div>
+
+        <div class="flex items-center gap-5.5">
+            <i class="fa-regular fa-heart text-[#6a7282] cursor-pointer text-[1.1rem]"></i>
+
+            <i routerLink="/cart" class="text-[1.1rem] fa-solid fa-cart-shopping text-[#6a7282] cursor-pointer relative">
+                @if(cartBadge() !== 0){
+                <span class="absolute left-1/2 -top-5 -translate-x-1/2 flex justify-center items-center bg-green-700 size-5 rounded-full text-white font-medium disabled:hidden">{{cartBadge()}}</span>
+                }
+            </i>
+            @if(!logged()){
+            <button routerLink="/login" class="hidden lg:block bg-main text-white px-5 py-2 rounded-3xl cursor-pointer">
+                <i class="fa-solid fa-user" style="color: rgb(255, 255, 255);"></i>
+                Sign In
+            </button>
+        }
+        <!-- @else if(logged()){ -->
+         @else {
+            <button class="text-red-600 font-medium cursor-pointer" (click)="logout()">logout</button>
+         <!-- } -->
+        }
+
+        </div>
+    </div>
+    </div>
+    
+<!-- </header> -->

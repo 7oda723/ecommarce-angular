@@ -1,0 +1,82 @@
+<section class="">
+
+    <swiper-container class="mySwiper" navigation="true" [pagination]="{clickable:true}">
+        <swiper-slide>
+            <div class="image bg-cover bg-center h-90 text-white px-7 md:px-20 xl:px-30">
+                <h1 class="font-bold text-3xl pt-17">Fresh Products Delivered <br>to your door</h1>
+                <p class="font-medium mt-2.5">Get 20% Off Your First Order</p>
+
+                <div class="flex items-center mt-7">
+                    <button routerLink="/shop" class="cursor-pointer bg-white px-6 py-3 rounded-2xl text-main font-medium text-[1.1rem] mr-2.5">Shop
+                        Now</button>
+                    <button
+                        class="cursor-pointer bg-white/0 px-6 py-2.5 border-2 border-white/40 rounded-2xl  font-medium text-[1.1rem]">View
+                        Deals</button>
+                </div>
+            </div>
+        </swiper-slide>
+        <swiper-slide>
+            <div class="image bg-cover bg-center h-90 text-white px-7 md:px-20 xl:px-30">
+                <h1 class="font-bold text-3xl pt-17">Fresh Products Delivered <br>to your door</h1>
+                <p class="font-medium mt-2.5">Get 20% Off Your First Order</p>
+
+                <div class="flex items-center mt-7">
+                    <button routerLink="/shop"  class=" cursor-pointer bg-white px-6 py-3 rounded-2xl text-main font-medium text-[1.1rem] mr-2.5">Shop
+                        Now</button>
+                    <button
+                        class=" cursor-pointer bg-white/0 px-6 py-2.5 border-2 border-white/40 rounded-2xl  font-medium text-[1.1rem]">View
+                        Deals</button>
+                </div>
+            </div>
+        </swiper-slide>
+        <swiper-slide>
+            <div class="image bg-cover bg-center h-90 text-white px-7 md:px-20 xl:px-30">
+                <h1 class="font-bold text-3xl pt-17">Fresh Products Delivered <br>to your door</h1>
+                <p class="font-medium mt-2.5">Get 20% Off Your First Order</p>
+
+                <div class="flex items-center mt-7">
+                    <button routerLink="/shop"  class="bg-white px-6 py-3 rounded-2xl text-main font-medium text-[1.1rem] cursor-pointer mr-2.5">Shop
+                        Now</button>
+                    <button
+                        class="bg-white/0 px-6 py-2.5 border-2 border-white/40 rounded-2xl  font-medium  cursor-pointer text-[1.1rem]">View
+                        Deals</button>
+                </div>
+            </div>
+        </swiper-slide>
+
+    </swiper-container>
+
+
+</section>
+
+<section class="px-4.5 sm:px-0 pt-22 mb-111 overflow-hidden">
+
+    <div class="flex flex-col sm:flex-row container justify-center mx-auto">
+
+        <h1 class="relative text-2xl font-bold ml-3">
+            Shop By <span class="text-main">Category</span>
+            <div
+                class="absolute w-1.5 rounded-2xl h-10 bg-gradient-to-t from-green-900 to-green-600 top-1/2 -left-3 -translate-y-1/2">
+            </div>
+        </h1>
+        <p class=" ml-auto font-medium text-main text-[1.1rem]">View All Categories</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 mt-15 mx-auto container">
+        @for (product of categorie(); track product._id) {
+        <app-product-cart [cate]="product"></app-product-cart>
+        }
+    </div>
+
+    <h1 class="relative text-2xl font-bold ml-3 sm:ml-30 container mx-auto mt-17">
+        Featured<span class="text-main">Products</span>
+        <div
+            class="absolute w-1.5 rounded-2xl h-10 bg-gradient-to-t from-green-900 to-green-600 top-1/2 -left-3 -translate-y-1/2">
+        </div>
+    </h1>
+
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 mt-15 mx-auto w-[85%] container">
+        @for (productss of products(); track productss._id) {
+        <app-product-product [pro]="productss"></app-product-product>
+        }
+    </div>
+</section>
